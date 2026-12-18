@@ -1,0 +1,133 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Love Letter</title>
+
+<style>
+body {
+  background: #ffe4ec;
+  font-family: Arial;
+  text-align: center;
+  padding: 20px;
+}
+.container {
+  background: white;
+  padding: 25px;
+  border-radius: 20px;
+  max-width: 400px;
+  margin: auto;
+}
+h1 { color: #ff4f81; }
+input, textarea, button {
+  width: 100%;
+  padding: 12px;
+  margin: 10px 0;
+  box-sizing: border-box;
+  border-radius: 10px;
+}
+button {
+  background: #ff4f81;
+  color: white;
+  border: none;
+  font-size: 16px;
+}
+#letter {
+  display: none;
+  margin-top: 20px;
+  padding: 15px;
+  background: #fff0f5;
+  border-radius: 15px;
+}
+#photo {
+  max-width: 100%;
+  border-radius: 15px;
+}
+.teddy {
+  font-size: 65px;
+  animation: bounce 1s infinite alternate;
+}
+@keyframes bounce {
+  to { transform: translateY(-10px); }
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<h1>💗 A Little Love Letter 💗</h1>
+<div class="teddy">🧸</div>
+
+<p>Create a special memory for someone!</p>
+
+<input id="name" placeholder="Enter their name">
+
+<textarea id="message" placeholder="Write your message..."></textarea>
+
+<input type="file" id="upload" accept="image/*">
+
+<button onclick="showLetter()">Open Your Letter 💌</button>
+
+<div id="letter">
+<h2>Dear <span id="person"></span> ❤️</h2>
+<img id="photo">
+<p id="words"></p>
+<h2>Forever Special 💗</h2>
+<button onclick="shareLetter()">Share Letter 🔗</button>
+</div>
+
+</div>
+
+<script>
+const params = new URLSearchParams(location.search);
+
+function showLetter() {
+  const name = document.getElementById("name").value;
+  const message = document.getElementById("message").value;
+
+  if (!name || !message) {
+    alert("Please enter name and message!");
+    return;
+  }
+
+  document.getElementById("person").textContent = name;
+  document.getElementById("words").textContent = message;
+  document.getElementById("letter").style.display = "block";
+
+  const file = document.getElementById("upload").files[0];
+  if (file) {
+    document.getElementById("photo").src =
+      URL.createObjectURL(file);
+    document.getElementById("photo").style.display = "block";
+  } else {
+    document.getElementById("photo").style.display = "none";
+  }
+
+  history.replaceState(null, "", "?name=" +
+    encodeURIComponent(name) + "&message=" +
+    encodeURIComponent(message));
+}
+
+function shareLetter() {
+  if (navigator.share) {
+    navigator.share({
+      title: "A Special Letter 💗",
+      url: location.href
+    });
+  } else {
+    navigator.clipboard.writeText(location.href);
+    alert("Link copied!");
+  }
+}
+
+if (params.has("name") && params.has("message")) {
+  document.getElementById("name").value = params.get("name");
+  document.getElementById("message").value = params.get("message");
+  showLetter();
+}
+</script>
+
+</body>
+</html>
